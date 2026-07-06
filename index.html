@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>规划师刷题 · 图版备考</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16324F">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="规划师刷题">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F0E6;
+    --paper-line:#DAD5C2;
+    --ink:#16324F;
+    --ink-soft:#3D5872;
+    --blue:#2C6E9E;
+    --blue-deep:#1B4A6B;
+    --rust:#C1662C;
+    --rust-deep:#A6511E;
+    --green:#3F7D5C;
+    --green-bg:#E4EFE8;
+    --red:#A63A32;
+    --red-bg:#F3E4E2;
+    --card:#FBFAF5;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(22,50,79,0.06), 0 4px 14px rgba(22,50,79,0.05);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--ink);}
+  body{
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-color:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .shell{
+    width:100%;
+    max-width:480px;
+    min-height:100vh;
+    background:transparent;
+    position:relative;
+    padding-bottom:76px;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  /* ---- topbar ---- */
+  .topbar{
+    padding:22px 18px 14px;
+    border-bottom:2px solid var(--ink);
+    background:linear-gradient(180deg, rgba(241,240,230,0.97), rgba(241,240,230,0.85));
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(2px);
+  }
+  .topbar-row{display:flex; align-items:flex-end; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border:2px solid var(--ink); border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--card); flex-shrink:0;
+    transform:rotate(0deg);
+  }
+  .brand-mark svg{width:20px;height:20px;}
+  .brand h1{font-size:20px; font-weight:700; color:var(--ink);}
+  .brand .tag{font-size:10.5px; color:var(--ink-soft); letter-spacing:0.14em; text-transform:uppercase; font-family:'IBM Plex Mono',monospace;}
+  .countdown{text-align:right;}
+  .countdown .num{font-size:22px; font-weight:600; color:var(--rust); font-family:'IBM Plex Mono',monospace; line-height:1;}
+  .countdown .lbl{font-size:10px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; letter-spacing:0.06em;}
+  .banner{
+    margin-top:12px; font-size:11.5px; color:var(--ink-soft); line-height:1.5;
+    border-left:3px solid var(--blue); padding:6px 10px; background:rgba(44,110,158,0.06);
+  }
+  /* ---- view root ---- */
+  .view-root{padding:16px 16px 30px;}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--blue-deep); margin-bottom:6px; display:flex; align-items:center; gap:8px;
+  }
+  .section-eyebrow::before{content:''; width:16px; height:1px; background:var(--blue-deep); display:inline-block;}
+  /* ---- subject cards ---- */
+  .subject-card{
+    background:var(--card); border:1.5px solid var(--ink); border-radius:var(--radius);
+    padding:16px; margin-bottom:14px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .subject-card::before{
+    content:attr(data-ref); position:absolute; top:10px; right:12px;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--paper-line); letter-spacing:0.05em;
+  }
+  .subject-card h2{font-size:18px; margin-bottom:4px;}
+  .subject-card .desc{font-size:12.5px; color:var(--ink-soft); margin-bottom:12px;}
+  .ruler{
+    height:14px; border:1px solid var(--ink); border-radius:3px; position:relative; overflow:hidden;
+    background:repeating-linear-gradient(90deg, var(--paper) 0 6px, #E7E4D6 6px 7px); margin-bottom:8px;
+  }
+  .ruler-fill{position:absolute; top:0; left:0; bottom:0; background:var(--blue); opacity:0.85;}
+  .stat-row{display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; margin-bottom:12px;}
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .btn{
+    border:1.5px solid var(--ink); background:var(--card); color:var(--ink);
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13px;
+    padding:9px 14px; border-radius:8px; cursor:pointer; transition:all .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .btn-rust{background:var(--rust); color:#fff; border-color:var(--rust-deep);}
+  .btn-ghost{background:transparent;}
+  .btn-block{width:100%; text-align:center;}
+  .btn:disabled{opacity:0.35; cursor:default;}
+  /* ---- setup sheet ---- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(22,50,79,0.55); z-index:50;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .sheet{
+    width:100%; max-width:480px; background:var(--paper); border-top:2px solid var(--ink);
+    border-radius:16px 16px 0 0; padding:20px 18px 26px; animation:slideUp .18s ease-out;
+  }
+  @keyframes slideUp{from{transform:translateY(16px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+  .sheet h3{font-size:17px; margin-bottom:4px;}
+  .sheet .sub{font-size:12px; color:var(--ink-soft); margin-bottom:16px;}
+  .mode-option{
+    border:1.5px solid var(--ink); border-radius:9px; padding:12px 14px; margin-bottom:10px;
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer; background:var(--card);
+  }
+  .mode-option:active{background:#EFEBDD;}
+  .mode-option .m-title{font-size:14px; font-weight:600;}
+  .mode-option .m-desc{font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
+  .mode-option .m-arrow{font-family:'IBM Plex Mono',monospace; color:var(--rust);}
+  /* ---- quiz screen ---- */
+  .quiz-screen{position:fixed; inset:0; background:var(--paper); z-index:60; display:flex; flex-direction:column;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .quiz-top{padding:14px 16px 10px; border-bottom:2px solid var(--ink); background:rgba(241,240,230,0.95);}
+  .quiz-top-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .quiz-close{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-soft); background:none; border:none; cursor:pointer;}
+  .quiz-gridref{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--rust); font-weight:600;}
+  .quiz-timer{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink);}
+  .quiz-progress{height:8px; border:1px solid var(--ink); border-radius:3px; overflow:hidden; background:#E7E4D6;}
+  .quiz-progress-fill{height:100%; background:var(--blue);}
+  .quiz-body{flex:1; overflow-y:auto; padding:20px 18px 100px;}
+  .q-type-tag{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em;
+    border:1px solid var(--ink); border-radius:4px; padding:2px 8px; margin-bottom:10px; color:var(--ink-soft);
+  }
+  .q-stem{font-size:16.5px; line-height:1.6; font-weight:500; margin-bottom:16px;}
+  .option-item{
+    border:1.5px solid var(--ink); border-radius:9px; padding:12px 14px; margin-bottom:10px;
+    display:flex; gap:10px; align-items:flex-start; background:var(--card); cursor:pointer; font-size:14.5px; line-height:1.5;
+  }
+  .option-item .mark{
+    flex-shrink:0; width:22px; height:22px; border:1.5px solid var(--ink); font-family:'IBM Plex Mono',monospace;
+    font-size:12px; display:flex; align-items:center; justify-content:center; font-weight:600; margin-top:1px;
+  }
+  .option-item.single .mark{border-radius:50%;}
+  .option-item.multi .mark{border-radius:4px;}
+  .option-item.selected{border-color:var(--blue); background:#E9F1F7;}
+  .option-item.selected .mark{background:var(--blue); color:#fff; border-color:var(--blue);}
+  .option-item.correct{border-color:var(--green); background:var(--green-bg);}
+  .option-item.correct .mark{background:var(--green); color:#fff; border-color:var(--green);}
+  .option-item.wrong{border-color:var(--red); background:var(--red-bg);}
+  .option-item.wrong .mark{background:var(--red); color:#fff; border-color:var(--red);}
+  .explain-box{
+    margin-top:14px; padding:12px 14px; border-left:3px solid var(--blue); background:rgba(44,110,158,0.07);
+    font-size:13px; line-height:1.6; color:var(--ink-soft); border-radius:0 8px 8px 0;
+  }
+  .explain-box b{color:var(--ink);}
+  .quiz-bottom{
+    position:fixed; left:0; right:0; bottom:0; max-width:480px; margin:0 auto;
+    padding:12px 16px calc(14px + env(safe-area-inset-bottom)); background:var(--paper); border-top:2px solid var(--ink);
+  }
+  /* ---- result ---- */
+  .result-hero{
+    text-align:center; padding:30px 16px 20px; border:1.5px solid var(--ink); border-radius:var(--radius);
+    background:var(--card); margin-bottom:18px; box-shadow:var(--shadow);
+  }
+  .result-hero .big{font-family:'IBM Plex Mono',monospace; font-size:44px; font-weight:600; color:var(--rust);}
+  .result-hero .cap{font-size:12px; color:var(--ink-soft); margin-top:4px; letter-spacing:0.05em;}
+  .result-grid{display:flex; gap:10px; margin-bottom:18px;}
+  .result-cell{flex:1; border:1px solid var(--ink); border-radius:8px; padding:10px; text-align:center; background:var(--card);}
+  .result-cell .n{font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:600;}
+  .result-cell .l{font-size:10.5px; color:var(--ink-soft); margin-top:2px;}
+  /* ---- wrong book / stats ---- */
+  .wrong-item{
+    border:1px solid var(--ink); border-radius:9px; padding:12px 14px; margin-bottom:10px; background:var(--card);
+  }
+  .wrong-item .wq-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .wrong-item .wq-ref{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft);}
+  .wrong-item .wq-stem{font-size:13.5px; line-height:1.5;}
+  .empty-state{text-align:center; padding:50px 20px; color:var(--ink-soft);}
+  .empty-state .glyph{font-size:34px; margin-bottom:10px;}
+  .stat-card{border:1.5px solid var(--ink); border-radius:var(--radius); background:var(--card); padding:16px; margin-bottom:14px; box-shadow:var(--shadow);}
+  .stat-card h3{font-size:14px; margin-bottom:12px;}
+  .stat-big-row{display:flex; gap:10px; margin-bottom:6px;}
+  /* ---- tabbar ---- */
+  .tabbar{
+    position:fixed; left:0; right:0; bottom:0; max-width:480px; margin:0 auto;
+    display:flex; border-top:2px solid var(--ink); background:var(--paper); z-index:30;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tabbar button{
+    flex:1; padding:11px 0 9px; background:none; border:none; font-family:'Inter',sans-serif;
+    font-size:11.5px; color:var(--ink-soft); display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer;
+  }
+  .tabbar button .ic{font-size:17px;}
+  .tabbar button.active{color:var(--ink); font-weight:700;}
+  .tabbar button.active .ic{color:var(--rust);}
+  ::-webkit-scrollbar{width:0; height:0;}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 21V9L12 3L21 9V21" stroke="#16324F" stroke-width="1.6"/><path d="M9 21V13H15V21" stroke="#16324F" stroke-width="1.6"/></svg>
+        </div>
+        <div>
+          <h1>规划师刷题</h1>
+          <div class="tag">CUP · MOCK BANK 2026</div>
+        </div>
+      </div>
+      <div class="countdown">
+        <div class="num mono" id="countdownNum">--</div>
+        <div class="lbl">距9.12考试</div>
+      </div>
+    </div>
+    <div class="banner">题库为AI依据考试大纲编写的<b>原创模拟题</b>，非历年真题。把真题文件发给我，我可以帮你替换成真实题目。</div>
+  </div>
+
+  <div class="view-root" id="viewRoot"></div>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="home"><span class="ic">▦</span>首页</button>
+    <button data-tab="wrong"><span class="ic">✕</span>错题本</button>
+    <button data-tab="stats"><span class="ic">▤</span>统计</button>
+  </nav>
+</div>
+
+<script>
+/* ============ 题库数据（原创模拟题，非历年真题）============ */
+const DATA = {
+  yuanli: { name:'城乡规划原理', prefix:'YL', questions:[
+    {id:'YL01',ch:'城市化',type:'single',stem:'根据诺瑟姆(Northam)提出的城市化过程曲线，当城市化水平处于30%—70%之间时，通常处于（ ）阶段。',options:['初期阶段','中期加速阶段','后期稳定阶段','逆城市化阶段'],answer:[1],exp:'诺瑟姆曲线把城市化分为初期、中期加速、后期三个阶段，30%—70%对应人口向城市迅速集聚的加速阶段。'},
+    {id:'YL02',ch:'规划编制体系',type:'single',stem:'下列哪项不属于我国城乡规划编制的层次体系？',options:['城镇体系规划','城市总体规划','控制性详细规划','建筑施工图设计'],answer:[3],exp:'施工图设计属于建筑设计范畴，不属于城乡规划编制层次。'},
+    {id:'YL03',ch:'用地分类',type:'single',stem:'在《城市用地分类与规划建设用地标准》(GB50137)中，代号"G"表示的用地类型是？',options:['工业用地','绿地与广场用地','公用设施用地','物流仓储用地'],answer:[1],exp:'G为绿地与广场用地，M为工业用地，U为公用设施用地，W为物流仓储用地。'},
+    {id:'YL04',ch:'规划理论',type:'single',stem:'"邻里单位"理论最早由谁提出？',options:['霍华德','柯布西耶','佩里','沙里宁'],answer:[2],exp:'佩里(C.A.Perry)于1929年提出邻里单位理论，强调以小学服务半径组织居住区。'},
+    {id:'YL05',ch:'规划理论',type:'single',stem:'提出"田园城市"理论的学者是？',options:['帕特里克·格迪斯','埃比尼泽·霍华德','勒·柯布西耶','刘易斯·芒福德'],answer:[1],exp:'霍华德于1898年出版《明日的田园城市》，提出田园城市理论。'},
+    {id:'YL06',ch:'规划理论',type:'single',stem:'"有机疏散"理论的提出者是？',options:['沙里宁','柯布西耶','霍华德','雅各布斯'],answer:[0],exp:'沙里宁在《城市：它的发展、衰败与未来》中提出有机疏散理论。'},
+    {id:'YL07',ch:'居住区规划',type:'single',stem:'根据现行《城市居住区规划设计标准》，居住区按生活圈分级不包括下列哪一级？',options:['十五分钟生活圈居住区','十分钟生活圈居住区','五分钟生活圈居住区','邻里单位'],answer:[3],exp:'现行标准分为十五分钟、十分钟、五分钟生活圈居住区及居住街坊，"邻里单位"是历史理论概念而非现行分级标准。'},
+    {id:'YL08',ch:'技术指标',type:'single',stem:'某地块用地面积为10000㎡，总建筑面积为25000㎡，则该地块的容积率为？',options:['0.4','1.5','2.5','4.0'],answer:[2],exp:'容积率=总建筑面积/用地面积=25000/10000=2.5。'},
+    {id:'YL09',ch:'总体规划',type:'single',stem:'城乡规划中确定"城市性质"主要依据的是？',options:['城市人口规模','城市在区域中的职能分工和发展方向','城市建成区面积','城市财政收入'],answer:[1],exp:'城市性质是城市在一定地区、国家以至更大范围内的政治、经济和社会发展中所处的地位和所起的作用，核心是区域职能与发展方向。'},
+    {id:'YL10',ch:'总体布局',type:'single',stem:'受地形等自然条件限制，由若干相对独立的城市片区组成、片区间以绿化或农田分隔的城市空间布局形态称为？',options:['集中式布局','组团式布局','放射状布局','棋盘式布局'],answer:[1],exp:'组团式布局常见于山地、河流分割较明显的城市，如重庆。'},
+    {id:'YL11',ch:'总体规划',type:'single',stem:'我国城市总体规划的规划期限一般为？',options:['5年','10年','20年','30年'],answer:[2],exp:'城市总体规划期限一般为20年，同时应对城市远景发展作出预测。'},
+    {id:'YL12',ch:'绿地系统',type:'single',stem:'城市绿地系统规划的核心指标之一是？',options:['人均公园绿地面积','人均道路面积','人均建筑面积','人均耕地面积'],answer:[0],exp:'人均公园绿地面积是衡量城市绿地建设水平的核心指标之一。'},
+    {id:'YL13',ch:'规划理论',type:'single',stem:'提出城市四大功能"居住、工作、游憩、交通"的是？',options:['马丘比丘宪章','雅典宪章','华沙宣言','北京宪章'],answer:[1],exp:'1933年《雅典宪章》提出城市四大功能：居住、工作、游憩、交通。'},
+    {id:'YL14',ch:'国土空间规划',type:'single',stem:'我国国土空间规划体系提出"多规合一"，整合的规划主要不包括？',options:['主体功能区规划','土地利用规划','城乡规划','企业年度生产计划'],answer:[3],exp:'"多规合一"整合的是各类空间性规划，企业年度生产计划不属于空间规划范畴。'},
+    {id:'YL15',ch:'交通规划',type:'single',stem:'"TOD"模式强调的城市开发理念是？',options:['以公共交通为导向的开发','以工业园区为导向的开发','以商业综合体为导向的开发','以高速公路为导向的开发'],answer:[0],exp:'TOD（Transit-Oriented Development）即以公共交通站点为核心组织高强度混合开发。'},
+    {id:'YL16',ch:'道路系统',type:'single',stem:'城市快速路的特征不包括？',options:['设置中央分隔带','全部或部分采用立体交叉','沿线毗邻密集的商业零售业态','对出入口进行控制'],answer:[2],exp:'快速路强调通行效率，一般不直接衔接沿线密集商业，以避免干扰交通流。'},
+    {id:'YL17',ch:'规划编制体系',type:'single',stem:'城乡规划编制体系从宏观到微观一般分为哪三个层次？',options:['城镇体系规划—总体规划—详细规划','详细规划—总体规划—城镇体系规划','总体规划—城镇体系规划—详细规划','城镇体系规划—详细规划—总体规划'],answer:[0],exp:'一般顺序为：区域城镇体系规划（宏观）→城市总体规划（中观）→详细规划（微观）。'},
+    {id:'YL18',ch:'城市发展史',type:'single',stem:'第二次世界大战后英国"大伦敦规划"中提出建设一批相对独立的新城，用以疏解伦敦中心区人口，这类新城被称为？',options:['卫星城','边缘城市','田园城市','生态城市'],answer:[0],exp:'大伦敦规划（阿伯克隆比,1944）提出在伦敦周边建设卫星城疏解中心区人口与产业。'},
+  ]},
+  xiangguan: { name:'城乡规划相关知识', prefix:'XG', questions:[
+    {id:'XG01',ch:'建筑学',type:'single',stem:'我国建筑统一模数制中，基本模数M的数值为？',options:['10mm','100mm','300mm','1000mm'],answer:[1],exp:'《建筑模数协调标准》规定基本模数M=100mm。'},
+    {id:'XG02',ch:'建筑学',type:'single',stem:'我国民用建筑的耐火等级共分为几级？',options:['2级','3级','4级','5级'],answer:[2],exp:'民用建筑耐火等级分为一、二、三、四级，共4级。'},
+    {id:'XG03',ch:'城市交通',type:'single',stem:'我国城市交通发展战略中长期坚持的原则是？',options:['小汽车优先','公共交通优先','自行车优先','步行优先'],answer:[1],exp:'"公交优先"是我国城市交通发展长期坚持的基本战略。'},
+    {id:'XG04',ch:'城市交通',type:'single',stem:'下列不属于城市轨道交通系统的是？',options:['地铁','轻轨','有轨电车','快速公交(BRT)'],answer:[3],exp:'BRT（快速公交）运行在地面专用道路上，属于地面公共交通，不属于轨道交通。'},
+    {id:'XG05',ch:'市政工程',type:'single',stem:'城市给水系统一般不包括下列哪个环节？',options:['取水工程','净水工程','输配水工程','污水处理工程'],answer:[3],exp:'污水处理属于排水系统的范畴，给水系统包括取水、净水、输配水三大环节。'},
+    {id:'XG06',ch:'市政工程',type:'single',stem:'现代城市新区排水体制通常推荐采用？',options:['直排式合流制','截流式合流制','分流制','混合制'],answer:[2],exp:'新建城区一般推荐采用分流制，以利于污水收集处理和面源污染控制。'},
+    {id:'XG07',ch:'信息技术应用',type:'single',stem:'GIS（地理信息系统）在城乡规划中的主要应用不包括？',options:['空间数据分析','用地适宜性评价','建筑结构受力计算','规划方案空间可视化'],answer:[2],exp:'建筑结构受力计算属于结构工程专业软件范畴，非GIS的主要功能。'},
+    {id:'XG08',ch:'城市经济学',type:'single',stem:'"中心地理论"的提出者是？',options:['杜能','韦伯','克里斯塔勒','廖什'],answer:[2],exp:'克里斯塔勒(Christaller)1933年提出中心地理论，研究城镇等级与市场区体系。'},
+    {id:'XG09',ch:'城市经济学',type:'single',stem:'提出"农业区位论"（孤立国）的学者是？',options:['杜能','韦伯','克里斯塔勒','廖什'],answer:[0],exp:'杜能(Von Thünen)在《孤立国》中提出农业区位论，形成同心圈层结构。'},
+    {id:'XG10',ch:'城市经济学',type:'single',stem:'从最小运输成本角度研究工业布局的"工业区位论"由谁提出？',options:['杜能','韦伯','克里斯塔勒','霍特林'],answer:[1],exp:'韦伯(Alfred Weber)提出工业区位论，核心是运输成本最小化原则。'},
+    {id:'XG11',ch:'城市地理学',type:'single',stem:'用于衡量一个国家或地区城市规模分布中最大城市与第二位城市人口规模比值的指标是？',options:['城市化率','城市首位度','城市密度','城镇化质量指数'],answer:[1],exp:'城市首位度=首位城市人口/第二位城市人口，反映城市规模分布的集中程度。'},
+    {id:'XG12',ch:'城市社会学',type:'single',stem:'提出城市空间结构"同心圆理论"的学者是？',options:['伯吉斯','霍伊特','哈里斯','乌尔曼'],answer:[0],exp:'伯吉斯(Burgess)基于芝加哥研究提出同心圆理论。'},
+    {id:'XG13',ch:'城市社会学',type:'single',stem:'城市地域结构"扇形理论"的提出者是？',options:['伯吉斯','霍伊特','哈里斯','沙里宁'],answer:[1],exp:'霍伊特(Hoyt)提出扇形理论，强调城市沿交通线呈扇形扩展。'},
+    {id:'XG14',ch:'城市社会学',type:'single',stem:'城市地域结构"多核心理论"由谁提出？',options:['伯吉斯与霍伊特','哈里斯与乌尔曼','沙里宁与霍华德','佩里与柯布西耶'],answer:[1],exp:'哈里斯(Harris)与乌尔曼(Ullman)1945年提出多核心理论。'},
+    {id:'XG15',ch:'生态环境',type:'single',stem:'城市中心气温明显高于周边郊区的现象称为？',options:['温室效应','城市热岛效应','逆温效应','雨岛效应'],answer:[1],exp:'城市热岛效应指城市化导致的城区气温高于周边郊区的现象。'},
+    {id:'XG16',ch:'生态环境',type:'single',stem:'"海绵城市"建设强调的核心理念是？',options:['加大硬化路面比例','通过渗、滞、蓄、净、用、排提升雨水调蓄能力','全面依赖管道排水','禁止建设城市绿地'],answer:[1],exp:'海绵城市强调低影响开发，通过渗、滞、蓄、净、用、排综合措施应对雨水径流。'},
+    {id:'XG17',ch:'建筑学',type:'single',stem:'《民用建筑设计统一标准》中，我国建筑热工设计气候分区不包括？',options:['严寒地区','寒冷地区','夏热冬冷地区','极地地区'],answer:[3],exp:'我国建筑气候分区为严寒、寒冷、夏热冬冷、夏热冬暖、温和五个地区，无"极地地区"。'},
+    {id:'XG18',ch:'市政工程',type:'single',stem:'城市燃气管网按压力等级一般分为？',options:['高压、中压、低压','强压、弱压','干压、支压','主压、副压'],answer:[0],exp:'城市燃气管网按压力等级分为高压、中压、低压三级（各级下又可细分）。'},
+  ]},
+  guanli: { name:'城乡规划管理与法规', prefix:'GL', questions:[
+    {id:'GL01',ch:'法律法规',type:'single',stem:'《中华人民共和国城乡规划法》施行的时间是？',options:['2007年10月28日','2008年1月1日','2015年4月24日','2019年4月23日'],answer:[1],exp:'《城乡规划法》于2007年10月28日通过，自2008年1月1日起施行。'},
+    {id:'GL02',ch:'规划许可',type:'multi',stem:'我国建设工程规划管理中的"一书两证"具体是指？（多选）',options:['建设项目选址意见书','建设用地规划许可证','建设工程规划许可证','建设工程施工许可证'],answer:[0,1,2],exp:'"一书两证"即建设项目选址意见书、建设用地规划许可证和建设工程规划许可证；施工许可证由住建部门另行核发，不属于此范畴。'},
+    {id:'GL03',ch:'规划审批',type:'single',stem:'省域城镇体系规划应报请哪一机关审批？',options:['省人民政府自行审批','国务院审批','省人大常委会审批','住房和城乡建设部审批'],answer:[1],exp:'根据《城乡规划法》，省域城镇体系规划由省级人民政府组织编制，报国务院审批。'},
+    {id:'GL04',ch:'规划审批',type:'single',stem:'直辖市的城市总体规划由谁负责审批？',options:['直辖市人民政府','省级人民政府','国务院','住房和城乡建设部'],answer:[2],exp:'直辖市城市总体规划由直辖市人民政府编制，报国务院审批。'},
+    {id:'GL05',ch:'规划审批',type:'single',stem:'控制性详细规划一般由哪一级机关组织编制和审批？',options:['城市、县人民政府','国务院','省级人民政府','乡镇人民政府'],answer:[0],exp:'控制性详细规划由城市、县人民政府城乡规划主管部门组织编制，报本级人民政府审批。'},
+    {id:'GL06',ch:'法律责任',type:'multi',stem:'对未取得建设工程规划许可证擅自建设的行为，城乡规划主管部门可以采取的处理措施包括？（多选）',options:['责令停止建设','限期改正','吊销营业执照','限期拆除并处罚款'],answer:[0,1,3],exp:'吊销营业执照属于市场监管部门职权，不属于城乡规划主管部门可采取的处理措施。'},
+    {id:'GL07',ch:'法律法规',type:'single',stem:'《城乡规划法》所称的"规划区"不包括下列哪一类？',options:['城市规划区','镇规划区','乡规划区、村庄规划区','开发区管委会辖区'],answer:[3],exp:'规划区包括城市、镇、乡、村庄规划区，"开发区管委会辖区"不是法定的规划区类型。'},
+    {id:'GL08',ch:'行政法基础',type:'single',stem:'行政许可的设定和实施应当遵循的原则不包括？',options:['公开、公平、公正原则','便民原则','信赖保护原则','效率优先、兼顾公平原则'],answer:[3],exp:'《行政许可法》明确的原则为合法、公开公平公正、便民、救济、信赖保护等，"效率优先兼顾公平"不是其法定表述。'},
+    {id:'GL09',ch:'行政法基础',type:'multi',stem:'下列属于《行政处罚法》规定的行政处罚种类的是？（多选）',options:['警告','罚款','责令停产停业','有期徒刑'],answer:[0,1,2],exp:'有期徒刑属于刑罚，由人民法院判决，不属于行政处罚种类。'},
+    {id:'GL10',ch:'监督检查',type:'single',stem:'对城乡规划实施情况进行监督检查的主体是？',options:['城乡规划主管部门','建设单位自行检查','施工总承包单位','第三方评估机构'],answer:[0],exp:'城乡规划实施的监督检查法定职责由县级以上人民政府城乡规划主管部门承担。'},
+    {id:'GL11',ch:'规划许可',type:'single',stem:'建设单位在取得建设工程规划许可证后，若因故需要变更工程设计的，正确的做法是？',options:['自行变更后报备案即可','属于重大变更的应当重新申请办理规划许可','无需任何手续','只需口头告知规划部门'],answer:[1],exp:'涉及使用性质、建筑面积、高度、退让等重大内容变更的，应当重新申请办理规划许可手续。'},
+    {id:'GL12',ch:'法律责任',type:'single',stem:'城乡规划主管部门工作人员滥用职权、玩忽职守，导致城乡规划未依法制定或修改的，依法应当承担的责任是？',options:['民事责任','行政处分或刑事责任','无需承担责任','仅通报批评'],answer:[1],exp:'《城乡规划法》规定，相关责任人员应依法给予行政处分；构成犯罪的，依法追究刑事责任。'},
+    {id:'GL13',ch:'国土空间规划',type:'single',stem:'国土空间规划中的"三线"一般是指？',options:['生态保护红线、永久基本农田控制线、城镇开发边界','高压线、地下管线、道路红线','用地红线、蓝线、绿线','海岸线、河岸线、山脊线'],answer:[0],exp:'"三线"指生态保护红线、永久基本农田控制线和城镇开发边界，是国土空间规划的核心管控线。'},
+    {id:'GL14',ch:'公众参与',type:'single',stem:'根据《城乡规划法》，城市总体规划报送审批前，组织编制机关应当？',options:['直接报批无需公示','将规划草案予以公告，并采取论证会、听证会等形式征求专家和公众意见','只需征求上级主管部门意见','仅在内部会议讨论'],answer:[1],exp:'《城乡规划法》要求报送审批前应公告规划草案，并采取论证会、听证会等形式听取专家和公众意见，公告时间不少于30日。'},
+    {id:'GL15',ch:'规划许可',type:'single',stem:'建设用地规划许可证的核发对象一般是？',options:['个人自建住宅业主','以出让方式取得国有土地使用权的建设单位','施工单位','设计单位'],answer:[1],exp:'建设单位在以出让方式获取国有土地使用权前，应当向城乡规划主管部门申请核发建设用地规划许可证。'},
+    {id:'GL16',ch:'乡村规划',type:'single',stem:'在乡、村庄规划区内进行乡镇企业、乡村公共设施和公益事业建设的，建设单位或个人应当向哪个部门申请办理乡村建设规划许可证？',options:['县级人民政府城乡规划主管部门','村民委员会','乡镇企业主管部门','住房和城乡建设部'],answer:[0],exp:'依据《城乡规划法》，此类建设应向县级人民政府城乡规划主管部门申请办理乡村建设规划许可证。'},
+    {id:'GL17',ch:'编制单位管理',type:'single',stem:'关于城乡规划编制单位资质管理，说法正确的是？',options:['任何单位均可承担城乡规划编制工作','从事城乡规划编制工作应当具备相应的资质条件','只需具备营业执照即可承担','资质与规划编制质量无关'],answer:[1],exp:'国家对城乡规划编制单位实行资质管理制度，从业单位应具备相应资质条件。'},
+    {id:'GL18',ch:'监督检查',type:'single',stem:'城乡规划主管部门作出的责令限期拆除决定，当事人逾期不拆除又不申请行政复议或提起行政诉讼的，规划主管部门可以？',options:['自行强制拆除或申请人民法院强制执行','只能等待当事人自愿拆除','无权采取任何措施','移交公安机关处理即可'],answer:[0],exp:'当事人逾期不履行且不寻求法律救济的，规划主管部门可依法强制拆除或申请人民法院强制执行。'},
+  ]},
+};
+
+const EXAM_DATE = new Date('2026-09-12T09:00:00');
+
+/* ============ 状态管理 ============ */
+let appState = {
+  progress: {}, // subjectKey -> {done, correct, positions:{}}
+  wrong: [],    // [{subject, id}]
+  log: []       // ['2026-07-06', ...] 每日练习记录（去重）
+};
+let stateLoaded = false;
+
+function defaultSubjectProgress(){ return {done:0, correct:0}; }
+
+// 存储适配层：在 Claude 预览环境中使用 window.storage；
+// 独立部署为PWA后 window.storage 不存在，自动回退到 localStorage。
+const StorageAdapter = {
+  hasClaudeStorage: typeof window.storage !== 'undefined',
+  async get(key){
+    if(this.hasClaudeStorage){
+      try{ const r = await window.storage.get(key); return r ? r.value : null; }
+      catch(e){ return null; }
+    }
+    try{ return localStorage.getItem(key); } catch(e){ return null; }
+  },
+  async set(key, value){
+    if(this.hasClaudeStorage){
+      try{ await window.storage.set(key, value, false); } catch(e){ console.error('保存失败', e); }
+      return;
+    }
+    try{ localStorage.setItem(key, value); } catch(e){ console.error('保存失败', e); }
+  }
+};
+
+async function loadState(){
+  try{
+    const raw = await StorageAdapter.get('app-state');
+    if(raw){
+      const parsed = JSON.parse(raw);
+      appState = Object.assign({progress:{}, wrong:[], log:[]}, parsed);
+    }
+  }catch(e){ /* 无历史数据，使用默认状态 */ }
+  Object.keys(DATA).forEach(k=>{ if(!appState.progress[k]) appState.progress[k] = defaultSubjectProgress(); });
+  stateLoaded = true;
+}
+async function saveState(){
+  await StorageAdapter.set('app-state', JSON.stringify(appState));
+}
+
+/* ============ 通用工具 ============ */
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function logToday(){ const t=todayStr(); if(!appState.log.includes(t)) appState.log.push(t); }
+function escapeHtml(s){ return s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ============ 视图状态 ============ */
+let currentTab = 'home';
+let modalSubject = null; // 打开模式选择sheet的科目key
+let quizState = null; // {subject, mode, queue:[questions], idx, selected:Set, submitted, correctCount, wrongCount}
+
+const viewRoot = document.getElementById('viewRoot');
+const tabbar = document.getElementById('tabbar');
+
+tabbar.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button[data-tab]');
+  if(!btn) return;
+  currentTab = btn.dataset.tab;
+  render();
+});
+
+/* ============ 首页 ============ */
+function renderHome(){
+  let html = `<div class="section-eyebrow">科目 · 客观题</div>`;
+  Object.keys(DATA).forEach((key, idx)=>{
+    const subj = DATA[key];
+    const prog = appState.progress[key] || defaultSubjectProgress();
+    const total = subj.questions.length;
+    const pct = total ? Math.min(100, Math.round(prog.done/total*100)) : 0;
+    const acc = prog.done ? Math.round(prog.correct/prog.done*100) : 0;
+    html += `
+    <div class="subject-card" data-ref="${subj.prefix}-BANK">
+      <h2>${subj.name}</h2>
+      <div class="desc">题库共 ${total} 题 · 原创模拟题</div>
+      <div class="ruler"><div class="ruler-fill" style="width:${pct}%"></div></div>
+      <div class="stat-row"><span>已练 ${prog.done} 题</span><span>正确率 ${acc}%</span></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="openModeSheet('${key}')">开始练习</button>
+      </div>
+    </div>`;
+  });
+  html += `<div class="section-eyebrow" style="margin-top:6px;">提示</div>
+    <div class="banner" style="border-left-color:var(--rust);">3天冲刺建议：Day1 原理+相关知识过一遍章节练习 → Day2 管理与法规+全部随机练习 → Day3 模拟考试+集中攻克错题本。</div>`;
+  viewRoot.innerHTML = html;
+}
+
+window.openModeSheet = function(key){
+  modalSubject = key;
+  renderModeSheet();
+};
+
+function renderModeSheet(){
+  const subj = DATA[modalSubject];
+  const wrongCount = appState.wrong.filter(w=>w.subject===modalSubject).length;
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'modeOverlay';
+  overlay.innerHTML = `
+    <div class="sheet">
+      <h3>${subj.name}</h3>
+      <div class="sub">选择练习方式</div>
+      <div class="mode-option" onclick="startQuiz('order')">
+        <div><div class="m-title">章节顺序练习</div><div class="m-desc">按题库顺序逐题作答，适合系统过一遍</div></div>
+        <div class="m-arrow">→</div>
+      </div>
+      <div class="mode-option" onclick="startQuiz('random')">
+        <div><div class="m-title">随机练习</div><div class="m-desc">打乱顺序抽题，检验掌握程度</div></div>
+        <div class="m-arrow">→</div>
+      </div>
+      <div class="mode-option" onclick="startQuiz('mock')">
+        <div><div class="m-title">模拟考试</div><div class="m-desc">全部题目限时作答，模拟考场节奏</div></div>
+        <div class="m-arrow">→</div>
+      </div>
+      <div class="mode-option" style="${wrongCount? '' : 'opacity:0.4; pointer-events:none;'}" onclick="startQuiz('wrong')">
+        <div><div class="m-title">错题重做</div><div class="m-desc">本科目当前有 ${wrongCount} 道错题</div></div>
+        <div class="m-arrow">→</div>
+      </div>
+      <button class="btn btn-ghost btn-block" style="margin-top:6px;" onclick="closeModeSheet()">取消</button>
+    </div>`;
+  overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeModeSheet(); });
+  document.body.appendChild(overlay);
+}
+window.closeModeSheet = function(){
+  const el = document.getElementById('modeOverlay');
+  if(el) el.remove();
+  modalSubject = null;
+};
+
+/* ============ 答题流程 ============ */
+window.startQuiz = function(mode){
+  const key = modalSubject;
+  const subj = DATA[key];
+  let queue;
+  if(mode==='order') queue = subj.questions.slice();
+  else if(mode==='random') queue = shuffle(subj.questions);
+  else if(mode==='mock') queue = shuffle(subj.questions);
+  else if(mode==='wrong'){
+    const ids = appState.wrong.filter(w=>w.subject===key).map(w=>w.id);
+    queue = subj.questions.filter(q=>ids.includes(q.id));
+  }
+  closeModeSheet();
+  quizState = {
+    subject:key, mode, queue, idx:0,
+    selected:new Set(), submitted:false,
+    correctCount:0, wrongCount:0,
+    startedAt:Date.now(),
+    timeLimitSec: mode==='mock' ? queue.length*80 : null,
+    remaining: mode==='mock' ? queue.length*80 : null,
+    timer:null
+  };
+  renderQuizScreen();
+  if(mode==='mock') startTimer();
+};
+
+function startTimer(){
+  quizState.timer = setInterval(()=>{
+    if(!quizState) return;
+    quizState.remaining--;
+    const el = document.getElementById('quizTimerNum');
+    if(el) el.textContent = formatTime(quizState.remaining);
+    if(quizState.remaining<=0){
+      clearInterval(quizState.timer);
+      finishQuiz();
+    }
+  },1000);
+}
+function formatTime(sec){
+  sec = Math.max(0,sec);
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function renderQuizScreen(){
+  let existing = document.getElementById('quizScreen');
+  if(existing) existing.remove();
+  const screen = document.createElement('div');
+  screen.className = 'quiz-screen';
+  screen.id = 'quizScreen';
+  document.body.appendChild(screen);
+  renderQuizContent();
+}
+
+function renderQuizContent(){
+  const screen = document.getElementById('quizScreen');
+  if(!screen) return;
+  if(quizState.idx >= quizState.queue.length){
+    renderQuizResult(screen);
+    return;
+  }
+  const subj = DATA[quizState.subject];
+  const q = quizState.queue[quizState.idx];
+  const pct = Math.round(quizState.idx/quizState.queue.length*100);
+  const isMulti = q.type==='multi';
+
+  let optsHtml = '';
+  q.options.forEach((opt, i)=>{
+    const letter = String.fromCharCode(65+i);
+    let cls = 'option-item ' + (isMulti?'multi':'single');
+    if(quizState.selected.has(i)) cls += ' selected';
+    if(quizState.submitted){
+      if(q.answer.includes(i)) cls += ' correct';
+      else if(quizState.selected.has(i)) cls += ' wrong';
+    }
+    optsHtml += `<div class="${cls}" onclick="selectOption(${i}, ${isMulti})">
+      <div class="mark">${letter}</div><div>${escapeHtml(opt)}</div>
+    </div>`;
+  });
+
+  let explainHtml = '';
+  if(quizState.submitted){
+    explainHtml = `<div class="explain-box"><b>解析：</b>${escapeHtml(q.exp)}</div>`;
+  }
+
+  const timerHtml = quizState.mode==='mock'
+    ? `<span class="quiz-timer">⏱ <span id="quizTimerNum" class="mono">${formatTime(quizState.remaining)}</span></span>`
+    : '';
+  screen.innerHTML = `
+    <div class="quiz-top">
+      <div class="quiz-top-row">
+        <button class="quiz-close" onclick="exitQuiz()">← 退出</button>
+        <span class="quiz-gridref mono">${q.id}</span>
+        ${timerHtml}
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="quiz-body">
+      <div class="q-type-tag">${isMulti?'多选题':'单选题'} · 第 ${quizState.idx+1} / ${quizState.queue.length} 题</div>
+      <div class="q-stem">${escapeHtml(q.stem)}</div>
+      ${optsHtml}
+      ${explainHtml}
+    </div>
+    <div class="quiz-bottom">
+      ${quizState.submitted
+        ? `<button class="btn btn-primary btn-block" onclick="nextQuestion()">${quizState.idx+1>=quizState.queue.length? '查看结果' : '下一题'}</button>`
+        : `<button class="btn btn-rust btn-block" id="submitBtn" onclick="submitAnswer()" ${quizState.selected.size? '' : 'disabled'}>提交答案</button>`
+      }
+    </div>
+  `;
+}
+
+window.selectOption = function(i, isMulti){
+  if(quizState.submitted) return;
+  if(isMulti){
+    if(quizState.selected.has(i)) quizState.selected.delete(i);
+    else quizState.selected.add(i);
+  } else {
+    quizState.selected = new Set([i]);
+  }
+  renderQuizContent();
+};
+
+window.submitAnswer = function(){
+  if(!quizState.selected.size) return;
+  const q = quizState.queue[quizState.idx];
+  quizState.submitted = true;
+  const sel = Array.from(quizState.selected).sort().join(',');
+  const ans = q.answer.slice().sort().join(',');
+  const isCorrect = sel === ans;
+  if(isCorrect) quizState.correctCount++; else quizState.wrongCount++;
+
+  const prog = appState.progress[quizState.subject];
+  prog.done++;
+  if(isCorrect) prog.correct++;
+  logToday();
+
+  const already = appState.wrong.some(w=>w.subject===quizState.subject && w.id===q.id);
+  if(!isCorrect && !already){
+    appState.wrong.push({subject:quizState.subject, id:q.id});
+  } else if(isCorrect && already && quizState.mode==='wrong'){
+    appState.wrong = appState.wrong.filter(w=>!(w.subject===quizState.subject && w.id===q.id));
+  }
+  saveState();
+  renderQuizContent();
+};
+
+window.nextQuestion = function(){
+  quizState.idx++;
+  quizState.selected = new Set();
+  quizState.submitted = false;
+  renderQuizContent();
+};
+
+window.exitQuiz = function(){
+  if(quizState && quizState.timer) clearInterval(quizState.timer);
+  quizState = null;
+  const el = document.getElementById('quizScreen');
+  if(el) el.remove();
+  render();
+};
+
+function finishQuiz(){
+  quizState.idx = quizState.queue.length; // 时间到，强制结束并展示结果
+  renderQuizContent();
+}
+
+function renderQuizResult(screen){
+  const total = quizState.queue.length;
+  const acc = total? Math.round(quizState.correctCount/total*100) : 0;
+  screen.innerHTML = `
+    <div class="quiz-top">
+      <div class="quiz-top-row"><button class="quiz-close" onclick="exitQuiz()">← 返回</button><span class="quiz-gridref mono">RESULT</span></div>
+    </div>
+    <div class="quiz-body" style="padding-top:24px;">
+      <div class="result-hero">
+        <div class="big mono">${acc}%</div>
+        <div class="cap">本次正确率</div>
+      </div>
+      <div class="result-grid">
+        <div class="result-cell"><div class="n">${total}</div><div class="l">总题数</div></div>
+        <div class="result-cell"><div class="n" style="color:var(--green)">${quizState.correctCount}</div><div class="l">答对</div></div>
+        <div class="result-cell"><div class="n" style="color:var(--red)">${quizState.wrongCount}</div><div class="l">答错</div></div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-bottom:10px;" onclick="exitQuiz()">返回首页</button>
+      <button class="btn btn-ghost btn-block" onclick="exitQuiz(); currentTab='wrong'; render();">查看错题本</button>
+    </div>
+  `;
+}
+
+/* ============ 错题本 ============ */
+function renderWrongBook(){
+  if(!appState.wrong.length){
+    viewRoot.innerHTML = `<div class="empty-state"><div class="glyph">✕</div>暂无错题，继续保持</div>`;
+    return;
+  }
+  let html = `<div class="section-eyebrow">错题本 · 共 ${appState.wrong.length} 题</div>`;
+  Object.keys(DATA).forEach(key=>{
+    const items = appState.wrong.filter(w=>w.subject===key);
+    if(!items.length) return;
+    const subj = DATA[key];
+    html += `<div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px;">
+      <h3 style="font-size:14px;">${subj.name}（${items.length}）</h3>
+      <button class="btn btn-rust" style="font-size:11.5px; padding:6px 10px;" onclick="modalSubject='${key}'; startQuiz('wrong')">重做本科错题</button>
+    </div>`;
+    items.forEach(w=>{
+      const q = subj.questions.find(qq=>qq.id===w.id);
+      if(!q) return;
+      html += `<div class="wrong-item">
+        <div class="wq-top"><span class="wq-ref mono">${q.id} · ${q.ch}</span>
+          <button class="btn btn-ghost" style="font-size:10.5px; padding:3px 8px;" onclick="removeWrong('${key}','${q.id}')">移出</button>
+        </div>
+        <div class="wq-stem">${escapeHtml(q.stem)}</div>
+      </div>`;
+    });
+  });
+  viewRoot.innerHTML = html;
+}
+window.removeWrong = function(subject, id){
+  appState.wrong = appState.wrong.filter(w=>!(w.subject===subject && w.id===id));
+  saveState();
+  renderWrongBook();
+};
+
+/* ============ 统计 ============ */
+function renderStats(){
+  let totalDone=0, totalCorrect=0, totalBank=0;
+  Object.keys(DATA).forEach(k=>{ totalBank += DATA[k].questions.length; const p=appState.progress[k]||defaultSubjectProgress(); totalDone+=p.done; totalCorrect+=p.correct; });
+  const overallAcc = totalDone? Math.round(totalCorrect/totalDone*100) : 0;
+  const days = appState.log.length;
+
+  let html = `
+  <div class="section-eyebrow">总览</div>
+  <div class="stat-card">
+    <div class="stat-big-row">
+      <div class="result-cell"><div class="n mono">${totalDone}</div><div class="l">累计做题</div></div>
+      <div class="result-cell"><div class="n mono">${overallAcc}%</div><div class="l">总正确率</div></div>
+      <div class="result-cell"><div class="n mono">${days}</div><div class="l">练习天数</div></div>
+    </div>
+  </div>
+  <div class="section-eyebrow">分科目</div>`;
+
+  Object.keys(DATA).forEach(key=>{
+    const subj = DATA[key];
+    const p = appState.progress[key] || defaultSubjectProgress();
+    const total = subj.questions.length;
+    const pct = total? Math.round(p.done/total*100) : 0;
+    const acc = p.done? Math.round(p.correct/p.done*100) : 0;
+    html += `<div class="stat-card">
+      <h3>${subj.name}</h3>
+      <div class="ruler"><div class="ruler-fill" style="width:${pct}%"></div></div>
+      <div class="stat-row"><span>覆盖 ${p.done}/${total} 题</span><span>正确率 ${acc}%</span></div>
+    </div>`;
+  });
+  viewRoot.innerHTML = html;
+}
+
+/* ============ 顶部倒计时 ============ */
+function renderCountdown(){
+  const now = new Date();
+  const diff = Math.ceil((EXAM_DATE - now) / (1000*60*60*24));
+  document.getElementById('countdownNum').textContent = diff>0 ? diff : 0;
+}
+
+/* ============ 主渲染入口 ============ */
+function render(){
+  document.querySelectorAll('#tabbar button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab===currentTab);
+  });
+  if(currentTab==='home') renderHome();
+  else if(currentTab==='wrong') renderWrongBook();
+  else if(currentTab==='stats') renderStats();
+  renderCountdown();
+}
+
+/* ============ 初始化 ============ */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{ /* 本地预览环境忽略注册失败 */ });
+  });
+}
+(async function init(){
+  await loadState();
+  render();
+})();
+</script>
+</body>
+</html>
